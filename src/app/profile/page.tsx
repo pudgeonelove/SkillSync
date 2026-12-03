@@ -92,20 +92,20 @@ export default async function ProfilePage() {
         </div>
 
         <Card className="overflow-hidden">
-          <div className="h-32 bg-[radial-gradient(ellipse_at_18%_0%,rgba(212,255,58,0.16),transparent_55%),linear-gradient(115deg,#151720,#101116)] sm:h-40" />
+          <div className="h-32 bg-[radial-gradient(ellipse_at_18%_0%,rgba(212,255,58,0.12),transparent_55%),linear-gradient(115deg,#18181b,#111113)] sm:h-40" />
           <div className="px-5 pb-6 sm:px-8 sm:pb-8">
             <div className="-mt-12 flex flex-wrap items-end justify-between gap-4 sm:-mt-14">
               <div className="grid size-24 place-items-center rounded-[26px] border-4 border-surface bg-gradient-to-br from-accent/50 via-[#5543a3] to-match font-display text-2xl font-semibold text-white shadow-[0_10px_40px_rgba(124,92,255,0.22)] sm:size-28">
                 {profile.avatar_url ? <Image src={profile.avatar_url} alt="Аватар профиля" width={112} height={112} unoptimized className="size-full rounded-[22px] object-cover" /> : profileInitials(profile.full_name)}
               </div>
-              <span className={`mb-1 rounded-full border px-3 py-1.5 text-xs font-medium ${statusColors[profile.status]}`}>{profileStatusLabels[profile.status]}</span>
+              <span className={`mb-1 rounded-full border px-3 py-1.5 font-mono text-xs font-medium ${statusColors[profile.status]}`}>{profileStatusLabels[profile.status]}</span>
             </div>
             <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_260px]">
               <div>
                 <h2 className="font-display text-2xl font-semibold tracking-tight">{profile.full_name}</h2>
                 {profile.username && <p className="mt-1 font-mono text-xs text-muted">@{profile.username}</p>}
                 <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                  <span className="rounded-lg border border-match/30 bg-match/10 px-2.5 py-1 text-match-soft">{profile.desired_role}</span>
+                  <span className="rounded-lg border border-match/30 bg-match/10 px-2.5 py-1 font-mono text-sm text-match-soft">{profile.desired_role}</span>
                   {directionItems.length > 0 && <span className="inline-flex items-center gap-1 text-muted"><Compass size={14} /> {directionItems.join(" · ")}</span>}
                 </div>
                 {profile.bio ? <p className="mt-5 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-muted">{profile.bio}</p> : <p className="mt-5 text-sm italic text-muted">Короткое описание пока не добавлено.</p>}
@@ -126,7 +126,7 @@ export default async function ProfilePage() {
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-base font-medium">Мои навыки</h2>
-                <p className="mt-1 text-xs text-muted">{profileSkillsData.length} навыков в профиле</p>
+                <p className="mt-1 font-mono text-xs text-muted">{profileSkillsData.length} навыков в профиле</p>
               </div>
             </div>
             {profileSkillsData.length === 0 ? (
@@ -140,7 +140,7 @@ export default async function ProfilePage() {
                     <div key={skill_id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-sunken px-3 py-2.5">
                       <div>
                         <p className="text-sm font-medium">{skill.name}</p>
-                        <p className="mt-0.5 text-xs text-muted">{skill.category}</p>
+                        <p className="mt-0.5 font-mono text-xs text-muted">{skill.category}</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <div aria-label={`Уровень ${level} из 5`} className="flex gap-1">{[1, 2, 3, 4, 5].map((dot) => <span key={dot} className={`size-1.5 rounded-full ${dot <= level ? "bg-match" : "bg-border-strong"}`} />)}</div>

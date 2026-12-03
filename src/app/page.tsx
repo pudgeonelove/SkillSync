@@ -121,6 +121,19 @@ export default async function HomePage() {
             </Card>
           </div>
 
+          <section aria-label="Принципы SkillSync" className="home-definitions mt-8 grid overflow-hidden rounded-2xl border border-border bg-surface/70 sm:grid-cols-2">
+            <article className="border-b border-border p-5 sm:border-b-0 sm:border-r sm:p-6">
+              <p className="font-mono text-xs text-muted">01 / ПРОЕКТ</p>
+              <h2 className="mt-3 font-display text-lg font-medium tracking-tight">Роли задают задачу</h2>
+              <p className="mt-2 max-w-md text-sm leading-6 text-muted">Видно, кого ищет команда, какие навыки нужны и сколько мест открыто.</p>
+            </article>
+            <article className="p-5 sm:p-6">
+              <p className="font-mono text-xs text-muted">02 / УЧАСТНИК</p>
+              <h2 className="mt-3 font-display text-lg font-medium tracking-tight">Навыки показывают вклад</h2>
+              <p className="mt-2 max-w-md text-sm leading-6 text-muted">Профиль помогает выбрать проект по своей роли, опыту и интересам.</p>
+            </article>
+          </section>
+
           <section className="mt-10" aria-labelledby="start-heading">
             <h2 id="start-heading" className="mb-4 font-display text-lg font-medium">С чего начать</h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -131,7 +144,7 @@ export default async function HomePage() {
                     <span className={`home-action-card-icon mb-5 grid size-11 place-items-center rounded-xl border ${index === 0 ? "home-action-card-icon-lime" : "home-action-card-icon-violet"}`}><Icon size={19} /></span>
                     <h3 className="font-semibold">{action.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-muted">{action.description}</p>
-                    <span className="interactive-cta mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-muted">{action.cta}<ArrowRight size={15} /></span>
+                    <span className="interactive-cta mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-muted">{action.cta}<span aria-hidden="true" className="editorial-arrow font-mono text-base">↗</span></span>
                   </>
                 );
 

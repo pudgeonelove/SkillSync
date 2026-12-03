@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { ArrowRight, Search, UsersRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, UsersRound } from "lucide-react";
 import { Navigation } from "@/components/layout/navigation";
 import { LinkPendingIndicator } from "@/components/layout/link-pending-indicator";
 import { Card } from "@/components/ui/card";
@@ -92,8 +92,8 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
                       <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-surface-raised font-display text-sm text-accent">{profile.avatar_url ? <Image src={profile.avatar_url} alt="" width={44} height={44} unoptimized className="size-full object-cover" /> : initials(profile.full_name)}</span>
                       <div className="min-w-0"><h2 className="truncate font-medium">{profile.full_name}</h2><p className="mt-1 truncate text-sm text-muted">{profile.desired_role || profile.direction || profileStatusLabels[profile.status]}</p></div>
                     </div>
-                    {tags.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{tags.map((skill) => <span key={skill.id} className="rounded-lg border border-match/25 bg-match/10 px-2.5 py-1 text-xs text-match-soft">{skill.name}</span>)}</div>}
-                    <span className="interactive-cta mt-5 inline-flex items-center gap-2 text-sm font-medium text-muted">Профиль участника <ArrowRight size={15} /></span>
+                    {tags.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{tags.map((skill) => <span key={skill.id} className="rounded-lg border border-match/25 bg-match/10 px-2.5 py-1 font-mono text-xs text-match-soft">{skill.name}</span>)}</div>}
+                    <span className="interactive-cta mt-5 inline-flex items-center gap-2 text-sm font-medium text-muted">Профиль участника <ArrowUpRight size={15} /></span>
                   </Card>
                 </Link>
               );
@@ -150,14 +150,14 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
             return (
               <Link key={project.id} href={`/projects/${project.id}`} className="panel-card-link rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background">
                 <Card interactive className="project-list-card h-full p-5 sm:p-6">
-                  <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs text-muted">{projectStageLabels[project.stage]} · {project.status === "open" ? "Набор открыт" : "Набор закрыт"}</p><h2 className="mt-2 font-display text-lg font-medium">{project.title}</h2></div><span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-sunken px-2.5 py-1 text-xs text-muted"><UsersRound size={13} /> {memberCount}</span></div>
+                  <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-mono text-xs text-muted">{projectStageLabels[project.stage]} · {project.status === "open" ? "Набор открыт" : "Набор закрыт"}</p><h2 className="mt-2 font-display text-lg font-medium tracking-tight">{project.title}</h2></div><span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-sunken px-2.5 py-1 font-mono text-xs text-muted"><UsersRound size={13} /> {memberCount}</span></div>
                   {project.tagline && <p className="mt-2 text-sm leading-6 text-muted">{project.tagline}</p>}
                   <p className="mt-4 text-xs text-muted">Автор: {owner?.full_name || "Участник SkillSync"}</p>
                   {openRoles.length > 0 ? <div className="mt-4 flex flex-wrap gap-2">{openRoles.slice(0, 4).map((role) => {
                     const tags = safeRoleSkills.filter((row) => row.role_id === role.id).map((row) => skillsById.get(row.skill_id)).filter((skill): skill is SkillRow => Boolean(skill)).slice(0, 3);
-                    return <span key={role.id} className="rounded-lg border border-border bg-surface-raised px-2.5 py-1.5 text-xs text-foreground">{role.title}{tags.length > 0 && <span className="ml-2 text-muted">· {tags.map((tag) => tag.name).join(", ")}</span>}</span>;
+                    return <span key={role.id} className="rounded-lg border border-border bg-surface-raised px-2.5 py-1.5 font-mono text-xs text-foreground">{role.title}{tags.length > 0 && <span className="ml-2 text-muted">· {tags.map((tag) => tag.name).join(", ")}</span>}</span>;
                   })}</div> : <p className="mt-4 text-sm text-muted">Открытых ролей пока нет.</p>}
-                  <span className="interactive-cta mt-5 inline-flex items-center gap-2 text-sm font-medium text-muted">Открыть проект <ArrowRight size={15} /></span>
+                  <span className="interactive-cta mt-5 inline-flex items-center gap-2 text-sm font-medium text-muted">Открыть проект <ArrowUpRight size={15} /></span>
                 </Card>
               </Link>
             );
@@ -175,7 +175,7 @@ function ProjectsShell({ fullName, activePath, children }: { fullName: string; a
 function Header({ view, query }: { view: string; query: string }) {
   return <>
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div><p className="font-mono text-xs text-accent">Каталог проектов и участников</p><h1 className="mt-2 font-display text-2xl font-semibold">Проект для тебя. Люди для команды.</h1><p className="mt-2 max-w-2xl text-sm text-muted">Открытые роли, нужные навыки и участники — ищи по делу и переходи к отклику.</p></div>
+      <div><p className="font-mono text-xs text-accent">Каталог проектов и участников</p><h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Проект для тебя. Люди для команды.</h1><p className="mt-2 max-w-2xl text-sm text-muted">Открытые роли, нужные навыки и участники — ищи по делу и переходи к отклику.</p></div>
       <Link href="/projects/new" prefetch={true} className="action-link inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent-hover">Создать проект <ArrowRight size={16} /></Link>
     </div>
     <div className="mb-5 flex gap-2 border-b border-border">
