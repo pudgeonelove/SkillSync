@@ -307,7 +307,7 @@ export function ProfileForm({ profile, skills, selectedSkills, mode }: ProfileFo
             {interestTags.map((tag) => {
               const chosen = direction.split(",").some((value) => value.trim().toLocaleLowerCase("ru-RU") === tag.toLocaleLowerCase("ru-RU"));
               return (
-                <button key={tag} type="button" onClick={() => setDirection((value) => toggleDelimitedValue(value, tag))} aria-pressed={chosen} className={cn("rounded-full border px-4 py-2 text-sm transition-colors duration-180 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent", chosen ? "border-accent/50 bg-surface-raised text-accent" : "border-border bg-surface-sunken text-muted hover:border-border-strong hover:text-foreground")}>
+                <button key={tag} type="button" onClick={() => setDirection((value) => toggleDelimitedValue(value, tag))} aria-pressed={chosen} className={cn("rounded-full border px-4 py-2 text-sm transition-colors duration-180 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent", chosen ? "border-border-strong bg-surface-raised text-foreground" : "border-border bg-surface-sunken text-muted hover:border-border-strong hover:text-foreground")}>
                   {chosen && <Check size={13} className="mr-1 inline" />}{tag}
                 </button>
               );

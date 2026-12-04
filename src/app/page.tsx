@@ -60,7 +60,7 @@ export default async function HomePage() {
                 Открытые роли и навыки — в одном месте. Выбирай проект под свой опыт или публикуй задачу и собирай команду.
               </p>
               <div className="relative mt-7 flex flex-wrap gap-3">
-                <Link href="/projects" prefetch={true} className="action-link inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-accent-foreground shadow-[0_8px_28px_rgba(212,255,58,0.14)] hover:bg-accent-hover">Открыть проекты <ArrowRight size={17} /></Link>
+                <Link href="/projects" prefetch={true} className="pearl-action action-link inline-flex min-h-12 items-center gap-2 rounded-xl px-5 text-sm font-semibold">Открыть проекты <ArrowRight size={17} /></Link>
                 <Link href="/projects/new" prefetch={true} className="action-link inline-flex min-h-12 items-center gap-2 rounded-xl border border-border-strong bg-surface-raised px-5 text-sm font-semibold text-foreground hover:border-accent/50 hover:bg-surface">Опубликовать проект</Link>
                 <CopyProfileLink />
               </div>
@@ -73,7 +73,7 @@ export default async function HomePage() {
               </div>
               <div className="cascade-item flex items-center gap-3" style={{ animationDelay: "0ms" }}>
                 <span className={`status-pulse status-pulse-${profile.status} size-2.5 rounded-full`} aria-hidden="true" />
-                {routeReady["/profile"] ? <Link href="/profile" prefetch={true} aria-label={`Изменить статус профиля: ${profileStatusLabels[profile.status]}`} className="profile-filter-link rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 text-sm font-semibold text-accent">{profileStatusLabels[profile.status]}</Link> : <span className="text-sm font-medium">{profileStatusLabels[profile.status]}</span>}
+                {routeReady["/profile"] ? <Link href="/profile" prefetch={true} aria-label={`Изменить статус профиля: ${profileStatusLabels[profile.status]}`} className="profile-filter-link rounded-full border border-border-strong bg-surface-raised px-3 py-1.5 text-sm font-semibold text-foreground">{profileStatusLabels[profile.status]}</Link> : <span className="text-sm font-medium">{profileStatusLabels[profile.status]}</span>}
               </div>
               {(profile.desired_role || skills.length > 0 || directions.length > 0) && (
                 <div className="mt-4 divide-y divide-border border-t border-border">

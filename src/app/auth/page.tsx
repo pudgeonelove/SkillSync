@@ -44,6 +44,7 @@ export default function AuthPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedScenario, setSelectedScenario] = useState<"author" | "member">("author");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -121,18 +122,18 @@ export default function AuthPage() {
       <div aria-hidden="true" className="hacker-grid pointer-events-none absolute inset-0" />
       <div className="auth-composition relative z-10 grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-16">
         <section className="auth-manifesto hidden lg:block">
-          <p className="font-mono text-xs text-accent">SKILLSYNC / ПРИНЦИПЫ 01—02</p>
-          <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.15] tracking-[-0.045em] xl:text-5xl">Команда начинается с <span className="text-accent">ясной роли.</span></h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-muted">Опиши задачу и открытые позиции. Покажи свои навыки и выбери проект, где они пригодятся.</p>
-          <div className="auth-manifesto-definitions mt-10 max-w-xl divide-y divide-border border-y border-border">
-            <div className="grid grid-cols-[100px_1fr] gap-4 py-5">
-              <span className="font-mono text-xs text-muted">01 / АВТОР</span>
-              <div><h3 className="text-sm font-semibold">Проект и роли</h3><p className="mt-1 text-sm leading-6 text-muted">Понятный запрос вместо поиска людей наугад.</p></div>
-            </div>
-            <div className="grid grid-cols-[100px_1fr] gap-4 py-5">
-              <span className="font-mono text-xs text-muted">02 / УЧАСТНИК</span>
-              <div><h3 className="text-sm font-semibold">Навыки и вклад</h3><p className="mt-1 text-sm leading-6 text-muted">Роль, опыт и отклик рядом с проектом.</p></div>
-            </div>
+          <h2 className="max-w-2xl font-display text-4xl font-semibold leading-[1.15] tracking-[-0.045em] xl:text-5xl">Собери команду под свой проект — без хаоса в чатах.</h2>
+          <p className="mt-5 max-w-xl text-base leading-7 text-muted">Укажи свой стек и роль, откликайся на задачи или открой набор в свой проект за пару минут.</p>
+          <div className="auth-manifesto-definitions mt-8 max-w-xl space-y-3">
+            <button type="button" aria-pressed={selectedScenario === "author"} onClick={() => setSelectedScenario("author")} className={`auth-scenario-card w-full rounded-xl border p-4 text-left transition-colors ${selectedScenario === "author" ? "is-selected" : ""}`}>
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Запускаешь идею</span>
+              <span className="mt-1 block text-sm leading-6 text-muted">Опиши задачу, отметь нужные роли и принимай отклики</span>
+            </button>
+            <button type="button" aria-pressed={selectedScenario === "member"} onClick={() => setSelectedScenario("member")} className={`auth-scenario-card w-full rounded-xl border p-4 text-left transition-colors ${selectedScenario === "member" ? "is-selected" : ""}`}>
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Хочешь в проект</span>
+              <span className="mt-1 block text-sm leading-6 text-muted">Покажи навыки и подключайся к командам под твой стек</span>
+            </button>
+            <p aria-live="polite" className="auth-scenario-hint pt-1 font-mono text-xs text-muted">Выбрано: {selectedScenario === "author" ? "создаю проект" : "ищу команду"}</p>
           </div>
         </section>
         <div className="mx-auto w-full max-w-[460px]">
@@ -177,7 +178,7 @@ export default function AuthPage() {
             </div>
             {error && <p role="alert" className="rounded-xl border border-danger/30 bg-danger/10 px-3 py-2.5 text-sm leading-5 text-danger-soft">{error}</p>}
             {notice && <p role="status" className="rounded-xl border border-success/30 bg-success/10 px-3 py-2.5 text-sm leading-5 text-success">{notice}</p>}
-            <Button type="submit" className="w-full" disabled={isLoading}>
+            <Button type="submit" className="auth-submit-button w-full" disabled={isLoading}>
               {isLoading ? <><LoaderCircle size={17} className="animate-spin" /> Подождите…</> : <><span key={mode} className="auth-copy-transition">{mode === "signin" ? "Войти" : "Создать аккаунт"}</span><ArrowRight size={17} /></>}
             </Button>
             </form>

@@ -110,7 +110,7 @@ export function Navigation({ fullName, avatarUrl, activePath = "" }: NavigationP
         <div className="flex items-center gap-1 sm:gap-2">
           <ThemeToggle />
           <QuickGuide />
-          {routeReady["/projects/new"] && <Link href="/projects/new" prefetch={true} aria-label="Создать проект" title="Создать проект" className="action-link inline-flex size-9 min-h-9 items-center justify-center gap-2 rounded-lg bg-accent px-0 text-sm font-semibold text-accent-foreground hover:bg-accent-hover sm:w-auto sm:px-3"><Plus size={17} /><span className="hidden sm:inline">Новый проект</span></Link>}
+          {routeReady["/projects/new"] && <Link href="/projects/new" prefetch={true} aria-label="Создать проект" title="Создать проект" className="pearl-action action-link inline-flex size-9 min-h-9 items-center justify-center gap-2 rounded-lg px-0 text-sm font-semibold sm:w-auto sm:px-3"><Plus size={17} /><span className="hidden sm:inline">Новый проект</span></Link>}
           {routeReady["/profile"] && <Link href="/profile" prefetch={true} aria-label="Открыть профиль и навыки" title="Профиль и навыки" className="action-link inline-flex size-9 min-h-9 items-center justify-center gap-2 rounded-lg border border-border bg-surface-raised px-0 text-sm font-medium text-foreground hover:border-border-strong hover:bg-surface sm:w-auto sm:px-3"><UserRound size={16} /><span className="hidden sm:inline">Профиль</span></Link>}
           <div className="ml-1 flex items-center gap-1 border-l border-border pl-2 sm:ml-2 sm:gap-2 sm:pl-3 lg:hidden">
             <span className="hidden max-w-28 truncate text-xs text-muted sm:block">{fullName}</span>
@@ -148,7 +148,7 @@ export function Navigation({ fullName, avatarUrl, activePath = "" }: NavigationP
               prefetch={true}
               aria-label="Создать проект"
               data-tooltip="Создать проект"
-              className="sidebar-create-link sidebar-link relative mt-4 flex min-h-11 items-center gap-3 rounded-xl border border-accent/25 bg-accent/10 px-3 py-3 text-sm font-semibold text-accent hover:border-accent/50 hover:bg-accent/15"
+              className="sidebar-create-link sidebar-link relative mt-4 flex min-h-11 items-center gap-3 rounded-xl border border-border-strong bg-surface-raised px-3 py-3 text-sm font-semibold text-foreground hover:bg-surface"
             >
               <Plus className="sidebar-icon shrink-0" size={18} strokeWidth={2} />
               <span className="sidebar-label min-w-0">Новый проект</span>

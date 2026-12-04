@@ -198,6 +198,55 @@ html[data-theme="light"] .min-h-screen.bg-background {
   mask-image: radial-gradient(ellipse 82% 78% at 50% 48%, #000 0%, rgba(0, 0, 0, 0.78) 48%, transparent 100%);
 }
 
+.auth-stage::before {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse 36% 38% at 24% 42%, rgba(212, 255, 58, 0.09), transparent 100%),
+    radial-gradient(ellipse 34% 40% at 62% 62%, rgba(34, 197, 94, 0.075), transparent 100%),
+    radial-gradient(ellipse 28% 32% at 82% 28%, rgba(212, 255, 58, 0.045), transparent 100%);
+  content: "";
+  pointer-events: none;
+  animation: auth-light-breathe 12s ease-in-out infinite alternate;
+}
+
+@keyframes auth-light-breathe {
+  from { opacity: 0.68; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+
+.auth-scenario-card {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-scenario-card:hover,
+.auth-scenario-card:focus-visible,
+.auth-scenario-card.is-selected {
+  border-color: color-mix(in srgb, var(--foreground) 38%, transparent);
+  background: color-mix(in srgb, var(--surface-raised) 78%, transparent);
+  box-shadow: inset 0 1px 0 var(--surface-glint);
+}
+
+.auth-scenario-card:hover { transform: translateY(-1px); }
+
+.button-control-primary { background: #f4f4f5; color: #09090b; }
+.button-control-primary:hover:not(:disabled) { background: #fff; }
+.auth-submit-button { background: var(--accent) !important; color: var(--accent-foreground) !important; }
+.auth-submit-button:hover:not(:disabled) { background: var(--accent-hover) !important; }
+.pearl-action { background-color: #f4f4f5 !important; color: #09090b !important; }
+.pearl-action:hover { background-color: #fff !important; }
+
+html[data-theme="light"] .button-control-primary,
+html[data-theme="light"] .pearl-action { background-color: #18181b !important; color: #fafafa !important; }
+html[data-theme="light"] .button-control-primary:hover:not(:disabled),
+html[data-theme="light"] .pearl-action:hover { background-color: #27272a !important; }
+
+html[data-theme="light"] .profile-filter-link { border-color: var(--border-strong); background: var(--surface-raised); color: var(--foreground); }
+html[data-theme="light"] .profile-filter-link:hover,
+html[data-theme="light"] .profile-filter-link:focus-visible { border-color: var(--border-strong); background: var(--surface-sunken); color: var(--foreground); }
+
 .hacker-grid::before {
   position: absolute;
   inset: 0;
@@ -815,9 +864,9 @@ html[data-theme-transition="true"] :is(
 
 .profile-filter-link:hover,
 .profile-filter-link:focus-visible {
-  border-color: rgba(212, 255, 58, 0.48);
-  background-color: var(--surface-raised);
-  color: var(--accent);
+  border-color: var(--border-strong);
+  background-color: var(--surface-sunken);
+  color: var(--foreground);
 }
 
 .application-card {
