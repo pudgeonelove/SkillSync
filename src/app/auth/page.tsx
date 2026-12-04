@@ -120,20 +120,23 @@ export default function AuthPage() {
   return (
     <main className="auth-stage relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 sm:py-10">
       <div aria-hidden="true" className="hacker-grid pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-[min(65vw,900px)] overflow-hidden lg:block">
+        <div className="absolute left-[8%] top-[18%] size-[24rem] rounded-full bg-lime-300/10 blur-[100px] animate-[auth-light-breathe_12s_ease-in-out_infinite_alternate]" />
+        <div className="absolute left-[38%] top-[46%] size-[22rem] rounded-full bg-emerald-300/10 blur-[100px] animate-[auth-light-breathe_16s_ease-in-out_infinite_alternate]" style={{ animationDelay: "-6s" }} />
+      </div>
       <div className="auth-composition relative z-10 grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-16">
         <section className="auth-manifesto hidden lg:block">
-          <h2 className="max-w-2xl font-display text-4xl font-semibold leading-[1.15] tracking-[-0.045em] xl:text-5xl">Собери команду под свой проект — без хаоса в чатах.</h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-muted">Укажи свой стек и роль, откликайся на задачи или открой набор в свой проект за пару минут.</p>
-          <div className="auth-manifesto-definitions mt-8 max-w-xl space-y-3">
-            <button type="button" aria-pressed={selectedScenario === "author"} onClick={() => setSelectedScenario("author")} className={`auth-scenario-card w-full rounded-xl border p-4 text-left transition-colors ${selectedScenario === "author" ? "is-selected" : ""}`}>
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Запускаешь идею</span>
-              <span className="mt-1 block text-sm leading-6 text-muted">Опиши задачу, отметь нужные роли и принимай отклики</span>
+          <h2 className="max-w-2xl font-display text-4xl font-semibold leading-[1.15] tracking-[-0.045em] xl:text-5xl">Люди и задачи рядом.</h2>
+          <p className="mt-4 max-w-xl text-base leading-7 text-muted">Собери команду или найди проект по силам.</p>
+          <div className="auth-manifesto-definitions mt-8 grid max-w-xl grid-cols-2 gap-3">
+            <button type="button" aria-pressed={selectedScenario === "author"} onClick={() => setSelectedScenario("author")} className={`auth-scenario-card min-h-24 rounded-xl border p-4 text-left transition-colors ${selectedScenario === "author" ? "is-selected" : ""}`}>
+              <span className="block text-sm font-medium text-foreground">Свой проект</span>
+              <span className="mt-1 block text-xs leading-5 text-muted">Найди людей под конкретную задачу.</span>
             </button>
-            <button type="button" aria-pressed={selectedScenario === "member"} onClick={() => setSelectedScenario("member")} className={`auth-scenario-card w-full rounded-xl border p-4 text-left transition-colors ${selectedScenario === "member" ? "is-selected" : ""}`}>
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Хочешь в проект</span>
-              <span className="mt-1 block text-sm leading-6 text-muted">Покажи навыки и подключайся к командам под твой стек</span>
+            <button type="button" aria-pressed={selectedScenario === "member"} onClick={() => setSelectedScenario("member")} className={`auth-scenario-card min-h-24 rounded-xl border p-4 text-left transition-colors ${selectedScenario === "member" ? "is-selected" : ""}`}>
+              <span className="block text-sm font-medium text-foreground">Ищу команду</span>
+              <span className="mt-1 block text-xs leading-5 text-muted">Присоединись к интересному делу.</span>
             </button>
-            <p aria-live="polite" className="auth-scenario-hint pt-1 font-mono text-xs text-muted">Выбрано: {selectedScenario === "author" ? "создаю проект" : "ищу команду"}</p>
           </div>
         </section>
         <div className="mx-auto w-full max-w-[460px]">
