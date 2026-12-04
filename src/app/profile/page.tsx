@@ -91,7 +91,7 @@ export default async function ProfilePage() {
           <ProfileEditor profile={profile} skills={skillRows} selectedSkills={profileSkillsData} />
         </div>
 
-        <Card className="overflow-hidden">
+        <Card className="profile-overview-card overflow-hidden">
           <div className="h-32 bg-[radial-gradient(ellipse_at_18%_0%,rgba(212,255,58,0.12),transparent_55%),linear-gradient(115deg,#18181b,#111113)] sm:h-40" />
           <div className="px-5 pb-6 sm:px-8 sm:pb-8">
             <div className="-mt-12 flex flex-wrap items-end justify-between gap-4 sm:-mt-14">
@@ -108,7 +108,7 @@ export default async function ProfilePage() {
                   <span className="rounded-lg border border-match/30 bg-match/10 px-2.5 py-1 font-mono text-sm text-match-soft">{profile.desired_role}</span>
                   {directionItems.length > 0 && <span className="inline-flex items-center gap-1 text-muted"><Compass size={14} /> {directionItems.join(" · ")}</span>}
                 </div>
-                {profile.bio ? <p className="mt-5 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-muted">{profile.bio}</p> : <p className="mt-5 text-sm italic text-muted">Короткое описание пока не добавлено.</p>}
+                {profile.bio ? <p className="mt-5 max-w-2xl break-words whitespace-pre-wrap text-sm leading-7 text-muted">{profile.bio}</p> : <p className="mt-5 text-sm text-muted">Добавь пару строк о своих интересах и задачах.</p>}
               </div>
               <div className="space-y-2">
                 <p className="mb-3 text-sm font-medium text-muted">На связи</p>
@@ -122,7 +122,7 @@ export default async function ProfilePage() {
         </Card>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_0.85fr]">
-          <Card className="p-5 sm:p-6">
+          <Card className="profile-overview-card p-5 sm:p-6">
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-base font-medium">Мои навыки</h2>
@@ -130,7 +130,7 @@ export default async function ProfilePage() {
               </div>
             </div>
             {profileSkillsData.length === 0 ? (
-              <p className="rounded-xl border border-border bg-surface-sunken p-4 text-sm text-muted">Пока нет навыков. Добавь их через редактирование профиля.</p>
+              <p className="rounded-xl border border-border bg-surface-sunken p-4 text-sm text-muted">Добавь навыки в профиль, чтобы участники могли найти тебя по стеку.</p>
             ) : (
               <div className="space-y-3">
                 {profileSkillsData.map(({ skill_id, level }) => {
@@ -153,7 +153,7 @@ export default async function ProfilePage() {
             )}
           </Card>
 
-          <Card className="p-5 sm:p-6">
+          <Card className="profile-overview-card p-5 sm:p-6">
             <div className="mb-5 flex items-center justify-between">
               <div>
                 <h2 className="font-display text-base font-medium">Мои команды</h2>

@@ -246,6 +246,8 @@ html[data-theme="light"] .button-control-primary,
 html[data-theme="light"] .pearl-action { background-color: #18181b !important; color: #fafafa !important; }
 html[data-theme="light"] .button-control-primary:hover:not(:disabled),
 html[data-theme="light"] .pearl-action:hover { background-color: #27272a !important; }
+html[data-theme="light"] .auth-submit-button { background: var(--brand-lime) !important; color: #09090b !important; }
+html[data-theme="light"] .auth-submit-button:hover:not(:disabled) { background: var(--brand-lime-hover) !important; }
 html[data-theme="light"] .button-control-secondary { border-color: var(--border-strong) !important; background: #f4f4f5 !important; color: #18191b !important; }
 html[data-theme="light"] .button-control-secondary:hover:not(:disabled) { background: #e4e4e7 !important; }
 
@@ -328,11 +330,11 @@ html[data-theme="light"] .profile-filter-link:focus-visible { border-color: var(
 }
 
 .workspace-content {
-  animation: workspace-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: workspace-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .profile-editor-panel {
-  animation: workspace-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: workspace-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .workspace-status-card {
@@ -348,14 +350,14 @@ html[data-theme="light"] .profile-filter-link:focus-visible { border-color: var(
 
 .workspace-status-card:hover,
 .workspace-status-card:focus-within {
-  border-color: rgba(212, 255, 58, 0.3);
-  box-shadow: 0 10px 28px rgba(212, 255, 58, 0.045);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.035);
 }
 
 @keyframes workspace-enter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -385,32 +387,84 @@ html[data-theme="light"] .profile-filter-link:focus-visible { border-color: var(
 
 .panel-card.workspace-status-card:hover,
 .panel-card.workspace-status-card:focus-within {
-  border-color: rgba(212, 255, 58, 0.3);
-  box-shadow: 0 10px 28px rgba(212, 255, 58, 0.045);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.035);
 }
 
 .home-hero-panel {
+  isolation: isolate;
   background-image:
-    radial-gradient(ellipse 55% 115% at 100% 0%, var(--ambient-violet), transparent 100%),
-    radial-gradient(ellipse 45% 95% at 0% 0%, var(--ambient-lime), transparent 100%),
+    radial-gradient(ellipse 55% 115% at 100% 0%, rgba(161, 161, 170, 0.08), transparent 100%),
     linear-gradient(145deg, var(--surface), var(--background));
   box-shadow: inset 0 1px 0 var(--surface-glint), 0 24px 70px var(--surface-shadow);
 }
 
-.home-hero-panel::after {
+.home-hero-panel::before {
+  --home-glow-low: 0.48;
+  --home-glow-high: 0.9;
   position: absolute;
-  inset: 0 12% auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212, 255, 58, 0.44), rgba(124, 92, 255, 0.24), transparent);
+  z-index: 0;
+  inset: -14%;
+  background:
+    radial-gradient(ellipse 42% 58% at 18% 18%, rgba(34, 197, 94, 0.16), transparent 76%),
+    radial-gradient(ellipse 38% 52% at 74% 10%, rgba(212, 255, 58, 0.1), transparent 74%),
+    radial-gradient(ellipse 48% 58% at 70% 78%, rgba(161, 161, 170, 0.12), transparent 78%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.1) 0.7px, transparent 0.95px),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.025), transparent 58%);
+  background-size: auto, auto, auto, 21px 21px, auto;
+  -webkit-mask-image: radial-gradient(ellipse 82% 78% at 48% 42%, #000 0%, rgba(0, 0, 0, 0.72) 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 78% at 48% 42%, #000 0%, rgba(0, 0, 0, 0.72) 58%, transparent 100%);
   content: "";
+  opacity: 0.62;
   pointer-events: none;
+  transition: filter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: home-hero-breathe 19s ease-in-out infinite alternate;
 }
 
-.home-hero-orbit {
-  border: 1px solid rgba(124, 92, 255, 0.16);
-  background: radial-gradient(circle at 38% 42%, rgba(124, 92, 255, 0.14), rgba(124, 92, 255, 0.035) 42%, transparent 70%);
-  box-shadow: 0 0 0 28px rgba(124, 92, 255, 0.025), 0 0 0 60px rgba(212, 255, 58, 0.018);
+.home-hero-panel > :not(.home-hero-orbit) {
+  position: relative;
+  z-index: 1;
 }
+
+@keyframes home-hero-breathe {
+  from { opacity: var(--home-glow-low); transform: translate3d(-1.2%, -0.5%, 0) scale(0.99); }
+  to { opacity: var(--home-glow-high); transform: translate3d(1.4%, 1%, 0) scale(1.035); }
+}
+
+.home-hero-panel::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 255, 58, 0.28), rgba(255, 255, 255, 0.28), transparent);
+  content: "";
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-hero-panel:hover::before,
+.home-hero-panel:focus-within::before { opacity: 1; filter: brightness(1.18) saturate(1.12); }
+.home-hero-panel:hover::after,
+.home-hero-panel:focus-within::after { opacity: 1; filter: brightness(1.25); }
+
+.home-hero-orbit {
+  z-index: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(circle at 38% 42%, rgba(34, 197, 94, 0.1), rgba(161, 161, 170, 0.05) 42%, transparent 70%);
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.025), 0 0 0 60px rgba(212, 255, 58, 0.025);
+  animation: home-hero-orbit 24s ease-in-out infinite alternate;
+  transition: filter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-hero-panel:hover .home-hero-orbit,
+.home-hero-panel:focus-within .home-hero-orbit { filter: brightness(1.2); }
+
+@keyframes home-hero-orbit {
+  from { transform: translate3d(-2%, 0, 0) scale(0.98); opacity: 0.62; }
+  to { transform: translate3d(1.5%, 2%, 0) scale(1.045); opacity: 0.95; }
+}
+
+html[data-theme="light"] .home-hero-panel::before { --home-glow-low: 0.25; --home-glow-high: 0.48; }
 
 .home-definitions {
   background-image: linear-gradient(120deg, var(--card-sheen), transparent 54%);
@@ -453,9 +507,13 @@ html[data-theme="light"] .profile-filter-link:focus-visible { border-color: var(
 .panel-card-interactive:hover,
 .panel-card-link:focus-visible .panel-card-interactive {
   transform: translateY(-2px);
-  border-color: rgba(212, 255, 58, 0.34);
+  border-color: var(--border-strong);
   background: var(--surface-raised);
-  box-shadow: 0 12px 36px rgba(212, 255, 58, 0.055);
+  box-shadow: 0 12px 36px rgba(255, 255, 255, 0.045), 0 12px 32px var(--surface-shadow);
+}
+
+.panel-card-link:active .panel-card-interactive {
+  transform: translateY(-1px) scale(0.99);
 }
 
 .interactive-cta {
@@ -481,7 +539,7 @@ html[data-theme="light"] .profile-filter-link:focus-visible { border-color: var(
 
 .action-link:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(212, 255, 58, 0.08);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.055);
 }
 
 .action-link:active {
@@ -490,6 +548,8 @@ html[data-theme="light"] .profile-filter-link:focus-visible { border-color: var(
 
 .workspace-main {
   margin-left: 0;
+  min-width: 0;
+  overflow-x: clip;
   background-image:
     radial-gradient(ellipse 68% 420px at 10% 0%, var(--ambient-lime), transparent 100%),
     radial-gradient(ellipse 52% 400px at 92% 10%, var(--ambient-violet), transparent 100%);
@@ -880,6 +940,7 @@ html[data-theme-transition="true"] :is(
 }
 
 .application-card {
+  animation: workspace-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   background-image: linear-gradient(145deg, var(--surface-glint), transparent 42%);
   box-shadow: inset 0 1px 0 var(--surface-glint);
   transition:
@@ -895,6 +956,22 @@ html[data-theme-transition="true"] :is(
   transform: translateY(-1px);
 }
 
+.project-list-card {
+  animation: workspace-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.profile-overview-card {
+  animation: workspace-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-overview-card:hover,
+.profile-overview-card:focus-within {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.035), 0 10px 30px var(--surface-shadow);
+}
+
 .sidebar-link {
   position: relative;
   transition:
@@ -902,6 +979,42 @@ html[data-theme-transition="true"] :is(
     gap 220ms cubic-bezier(0.22, 1, 0.36, 1),
     color 180ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-link-active {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+}
+
+.sidebar-create-link {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-create-link:hover,
+.sidebar-create-link:focus-visible { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+
+.mobile-nav-link-active {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+}
+
+html[data-theme="light"] .sidebar-link-active,
+html[data-theme="light"] .sidebar-create-link,
+html[data-theme="light"] .mobile-nav-link-active {
+  border-color: rgba(24, 24, 27, 0.15);
+  background: rgba(24, 24, 27, 0.06);
+  color: #18181b;
+}
+
+html[data-theme="light"] .sidebar-create-link:hover,
+html[data-theme="light"] .sidebar-create-link:focus-visible {
+  border-color: rgba(24, 24, 27, 0.22);
+  background: rgba(24, 24, 27, 0.1);
 }
 
 .desktop-sidebar[data-collapsed="true"] .sidebar-link {
@@ -959,8 +1072,12 @@ html[data-theme-transition="true"] :is(
 }
 
 .mobile-nav-link:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
+
+.sidebar-link:active { transform: scale(0.98); }
+.profile-editor-panel button[aria-pressed] { transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.profile-editor-panel button[aria-pressed]:active { transform: scale(0.98); }
 
 .sidebar-link::before {
   position: absolute;
@@ -1055,13 +1172,13 @@ html[data-theme-transition="true"] :is(
 }
 
 .cascade-item {
-  animation: cascade-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cascade-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes cascade-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -1071,7 +1188,7 @@ html[data-theme-transition="true"] :is(
 
 .home-action-card {
   position: relative;
-  animation: workspace-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: workspace-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   background-image: linear-gradient(150deg, var(--surface-glint), transparent 48%);
 }
 
@@ -1084,10 +1201,6 @@ html[data-theme-transition="true"] :is(
 .home-action-card:hover::before,
 .panel-card-link:focus-visible .home-action-card::before {
   opacity: 1;
-}
-
-.home-action-card:nth-child(2) {
-  animation-delay: 45ms;
 }
 
 .home-action-card-icon {
@@ -1123,6 +1236,8 @@ html[data-theme-transition="true"] :is(
   transform: translateY(-1px);
 }
 
+.workspace-tab:active { transform: scale(0.98); }
+
 :focus-visible {
   outline: 2px solid var(--border-strong);
   outline-offset: 3px;
@@ -1152,8 +1267,11 @@ html[data-theme-transition="true"] :is(
 
   .panel-card-interactive:hover,
   .panel-card-link:focus-visible .panel-card-interactive,
+  .panel-card-link:active .panel-card-interactive,
   .application-card:hover,
   .application-card:focus-within,
+  .profile-overview-card:hover,
+  .profile-overview-card:focus-within,
   .action-link:hover,
   .action-link:active,
   .sidebar-link:hover,
@@ -1184,6 +1302,11 @@ html[data-theme-transition="true"] :is(
 
   .workspace-content,
   .home-action-card,
+  .home-hero-panel::before,
+  .home-hero-orbit,
+  .application-card,
+  .project-list-card,
+  .profile-overview-card,
   .quick-guide-dialog,
   .profile-editor-panel {
     animation: none;

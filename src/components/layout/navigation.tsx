@@ -131,7 +131,7 @@ export function Navigation({ fullName, avatarUrl, activePath = "" }: NavigationP
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "sidebar-link relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium",
-                  active ? "sidebar-link-active bg-surface-raised text-foreground" : "text-muted hover:bg-surface-raised hover:text-foreground"
+                  active ? "sidebar-link-active text-foreground" : "text-muted hover:bg-surface-raised hover:text-foreground"
                 )}
                 aria-label={label}
                 data-tooltip={label}
@@ -148,7 +148,7 @@ export function Navigation({ fullName, avatarUrl, activePath = "" }: NavigationP
               prefetch={true}
               aria-label="Создать проект"
               data-tooltip="Создать проект"
-              className="sidebar-create-link sidebar-link relative mt-4 flex min-h-11 items-center gap-3 rounded-xl border border-border-strong bg-surface-raised px-3 py-3 text-sm font-semibold text-foreground hover:bg-surface"
+              className="sidebar-create-link sidebar-link relative mt-4 flex min-h-11 items-center gap-3 rounded-xl border border-white/20 bg-white/[0.08] px-3 py-3 text-sm font-semibold text-zinc-100 hover:bg-white/[0.12]"
             >
               <Plus className="sidebar-icon shrink-0" size={18} strokeWidth={2} />
               <span className="sidebar-label min-w-0">Новый проект</span>
@@ -173,7 +173,7 @@ export function Navigation({ fullName, avatarUrl, activePath = "" }: NavigationP
               href={href}
               prefetch={true}
               aria-current={active ? "page" : undefined}
-              className={cn("mobile-nav-link relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-center text-xs font-medium", active ? "bg-surface-raised text-foreground" : "text-muted hover:bg-surface-raised hover:text-foreground")}
+              className={cn("mobile-nav-link relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-center text-xs font-medium", active ? "mobile-nav-link-active text-foreground" : "text-muted hover:bg-surface-raised hover:text-foreground")}
             >
               <Icon className="sidebar-icon" size={18} strokeWidth={1.8} />
               <span className="max-w-full truncate">{label}</span>

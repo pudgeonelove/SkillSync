@@ -26,15 +26,15 @@ export const projectActions: Array<{
 }> = [
   {
     href: "/projects",
-    title: "Подходящие проекты",
-    description: "Смотри открытые роли и выбирай проект по своим навыкам.",
-    cta: "Перейти к проектам",
+    title: "Найти проект",
+    description: "Ищи открытые роли и навыки участников.",
+    cta: "Открыть проекты",
     icon: Compass,
   },
   {
     href: "/projects/new",
-    title: "Собрать команду",
-    description: "Опиши задачу, открой роли и принимай отклики в одном месте.",
+    title: "Опубликовать проект",
+    description: "Добавь описание, роли и нужные навыки.",
     cta: "Создать проект",
     icon: FolderKanban,
   },

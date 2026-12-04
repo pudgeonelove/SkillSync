@@ -55,7 +55,7 @@ export default async function HomePage() {
             <div className="home-hero-panel relative flex flex-col justify-center overflow-hidden rounded-[24px] border border-border bg-surface/80 p-6 sm:min-h-[330px] sm:p-8 lg:p-10">
               <div aria-hidden="true" className="home-hero-orbit pointer-events-none absolute -right-16 -top-28 size-72 rounded-full" />
               <p className="relative mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-surface-sunken px-3 py-1.5 font-mono text-xs text-muted">Проекты и участники</p>
-              <h1 className="relative max-w-3xl font-display text-3xl font-semibold leading-[1.2] tracking-[-0.045em] sm:text-4xl xl:text-[2.75rem]">Привет, {firstName}.</h1>
+              <h1 className="relative max-w-3xl break-words font-display text-3xl font-semibold leading-[1.2] tracking-[-0.045em] sm:text-4xl xl:text-[2.75rem]">Привет, {firstName}.</h1>
               <p className="relative mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">
                 Ищи проект по роли и навыкам или опубликуй задачу.
               </p>
@@ -71,14 +71,14 @@ export default async function HomePage() {
                 <p className="font-mono text-xs text-muted">МОЙ ПРОФИЛЬ</p>
                 {routeReady["/profile"] && <Link href="/profile" prefetch={true} className="profile-filter-link rounded-lg border border-border bg-surface-sunken px-3 py-2 text-sm font-medium">Настроить <ArrowRight size={14} className="ml-1 inline" /></Link>}
               </div>
-              <div className="cascade-item flex items-center gap-3" style={{ animationDelay: "0ms" }}>
+              <div className="cascade-item flex items-center gap-3">
                 <span className={`status-pulse status-pulse-${profile.status} size-2.5 rounded-full`} aria-hidden="true" />
                 {routeReady["/profile"] ? <Link href="/profile" prefetch={true} aria-label={`Изменить статус профиля: ${profileStatusLabels[profile.status]}`} className="profile-filter-link rounded-full border border-border-strong bg-surface-raised px-3 py-1.5 text-sm font-semibold text-foreground">{profileStatusLabels[profile.status]}</Link> : <span className="text-sm font-medium">{profileStatusLabels[profile.status]}</span>}
               </div>
               {(profile.desired_role || skills.length > 0 || directions.length > 0) && (
                 <div className="mt-4 divide-y divide-border border-t border-border">
                   {profile.desired_role && (
-                    <div className="cascade-item flex items-center justify-between gap-4 py-3" style={{ animationDelay: "40ms" }}>
+                    <div className="cascade-item flex items-center justify-between gap-4 py-3">
                       <span className="text-sm text-muted">Основная роль</span>
                       {routeReady["/projects"] ? <Link href={`/projects?view=people&q=${encodeURIComponent(profile.desired_role)}`} prefetch="auto" className="profile-filter-link text-right text-sm font-medium">{profile.desired_role}</Link> : <span className="text-right text-sm font-medium">{profile.desired_role}</span>}
                     </div>
@@ -88,7 +88,7 @@ export default async function HomePage() {
                       <p className="mb-2 text-sm text-muted">Навыки</p>
                       <div className="flex flex-wrap gap-2">
                         {visibleSkills.map((skill, index) => (
-                          <Link key={`${skill.name}-${index}`} href={`/projects?view=people&skill=${skill.id}`} prefetch="auto" aria-label={`Найти участников с навыком ${skill.name}`} className="profile-filter-link cascade-item inline-flex items-center gap-2 rounded-lg border border-match/30 bg-match/10 px-2.5 py-1.5 text-xs text-match-soft" style={{ animationDelay: `${Math.min(index + 2, 7) * 40}ms` }}>
+                          <Link key={`${skill.name}-${index}`} href={`/projects?view=people&skill=${skill.id}`} prefetch="auto" aria-label={`Найти участников с навыком ${skill.name}`} className="profile-filter-link cascade-item inline-flex items-center gap-2 rounded-lg border border-match/30 bg-match/10 px-2.5 py-1.5 text-xs text-match-soft">
                             <span>{skill.name}</span>
                             <span className="flex gap-0.5" aria-hidden="true">{[1, 2, 3, 4, 5].map((point) => <span key={point} className={`size-1 rounded-full ${point <= skill.level ? "bg-match" : "bg-border"}`} />)}</span>
                             <span className="sr-only">Уровень {skill.level} из 5</span>
@@ -137,7 +137,7 @@ export default async function HomePage() {
 
                 return (
                   <Link key={action.href} href={action.href} prefetch={routeReady[action.href]} className="panel-card-link group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background">
-                    <Card interactive className="home-action-card flex min-h-[200px] h-full flex-col p-5" style={{ animationDelay: `${index * 45}ms` }}>{cardContent}</Card>
+                    <Card interactive className="home-action-card flex min-h-[200px] h-full flex-col p-5">{cardContent}</Card>
                   </Link>
                 );
               })}
