@@ -13,7 +13,7 @@ import type { Profile } from "@/types/domain";
 
 const statusColors = {
   looking_for_team: "border-match/30 bg-match/10 text-match-soft",
-  building_project: "border-accent/30 bg-accent/10 text-accent",
+  building_project: "border-border-strong bg-surface-raised text-foreground",
   open_to_offers: "border-success/30 bg-success/10 text-success",
 } as const;
 
@@ -156,16 +156,16 @@ export default async function ProfilePage() {
           <Card className="p-5 sm:p-6">
             <div className="mb-5 flex items-center justify-between">
               <div>
-                <h2 className="font-display text-base font-medium">Мои проекты / команды</h2>
+                <h2 className="font-display text-base font-medium">Мои команды</h2>
                 <p className="mt-1 text-xs text-muted">Участие в проектах</p>
               </div>
-              <Layers3 size={18} className="text-accent" />
+              <Layers3 size={18} className="text-muted" />
             </div>
             {memberships.length === 0 ? (
               <div className="rounded-xl border border-dashed border-border bg-surface-sunken px-4 py-8 text-center">
                 <div className="mx-auto grid size-10 place-items-center rounded-xl bg-surface-raised text-muted"><Layers3 size={18} /></div>
-                <p className="mt-3 text-sm font-medium">Команд пока нет</p>
-                <p className="mx-auto mt-1 max-w-56 text-xs leading-5 text-muted">Когда появятся проекты, здесь отобразится твоя команда.</p>
+                <p className="mt-3 text-sm font-medium">Ты пока не состоишь в командах</p>
+                <p className="mx-auto mt-1 max-w-56 text-xs leading-5 text-muted">Найди проект, к которому хочешь присоединиться.</p>
                 {routeReady["/projects"] && <Link href="/projects" className="action-link mx-auto mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-surface-raised px-3 text-sm font-medium text-foreground hover:border-border-strong hover:bg-surface">Найти команду <ArrowRight size={15} /></Link>}
               </div>
             ) : (

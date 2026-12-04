@@ -216,7 +216,7 @@ export function ProfileForm({ profile, skills, selectedSkills, mode }: ProfileFo
           </div>
           <div className="space-y-2">
             <Label htmlFor="profile-bio">Коротко о себе</Label>
-            <textarea id="profile-bio" name="bio" value={bio} onChange={(event) => setBio(event.target.value)} maxLength={500} rows={4} placeholder="Чем увлекаешься и какие проекты хочешь собирать?" className="w-full resize-y rounded-xl border border-border bg-surface-sunken px-4 py-3 text-sm leading-6 text-foreground outline-none placeholder:text-muted focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/15" />
+            <textarea id="profile-bio" name="bio" value={bio} onChange={(event) => setBio(event.target.value)} maxLength={500} rows={4} placeholder="Чем занимаешься и какие задачи тебе интересны?" className="w-full resize-y rounded-xl border border-border bg-surface-sunken px-4 py-3 text-sm leading-6 text-foreground outline-none placeholder:text-muted focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/15" />
             <p className="text-right font-mono text-xs text-muted">{bio.length}/500</p>
           </div>
           <fieldset className="space-y-2">

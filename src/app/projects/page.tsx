@@ -89,7 +89,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
                 <Link key={profile.id} href={`/profile/${profile.id}`} className="panel-card-link rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background">
                   <Card interactive className="project-list-card h-full p-5">
                     <div className="flex items-center gap-3">
-                      <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-surface-raised font-display text-sm text-accent">{profile.avatar_url ? <Image src={profile.avatar_url} alt="" width={44} height={44} unoptimized className="size-full object-cover" /> : initials(profile.full_name)}</span>
+                      <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-surface-raised font-display text-sm text-foreground">{profile.avatar_url ? <Image src={profile.avatar_url} alt="" width={44} height={44} unoptimized className="size-full object-cover" /> : initials(profile.full_name)}</span>
                       <div className="min-w-0"><h2 className="truncate font-medium">{profile.full_name}</h2><p className="mt-1 truncate text-sm text-muted">{profile.desired_role || profile.direction || profileStatusLabels[profile.status]}</p></div>
                     </div>
                     {tags.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{tags.map((skill) => <span key={skill.id} className="rounded-lg border border-match/25 bg-match/10 px-2.5 py-1 font-mono text-xs text-match-soft">{skill.name}</span>)}</div>}
@@ -175,11 +175,11 @@ function ProjectsShell({ fullName, activePath, children }: { fullName: string; a
 function Header({ view, query }: { view: string; query: string }) {
   return <>
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div><p className="font-mono text-xs text-accent">Каталог проектов и участников</p><h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Проект для тебя. Люди для команды.</h1><p className="mt-2 max-w-2xl text-sm text-muted">Открытые роли, нужные навыки и участники — ищи по делу и переходи к отклику.</p></div>
+      <div><h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Проекты и участники</h1><p className="mt-2 max-w-2xl text-sm text-muted">Ищи проекты по названию и этапу, участников — по роли и навыкам.</p></div>
       <Link href="/projects/new" prefetch={true} className="pearl-action action-link inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold">Создать проект <ArrowRight size={16} /></Link>
     </div>
     <div className="mb-5 flex gap-2 border-b border-border">
-      {[["projects", "Проекты"], ["people", "Участники"]].map(([value, label]) => <Link key={value} href={queryLink(value, query)} prefetch={true} aria-current={view === value ? "page" : undefined} className={`workspace-tab relative -mb-px border-b-2 px-3 py-3 text-sm ${view === value ? "border-accent text-foreground" : "border-transparent text-muted hover:text-foreground"}`}>{label}<LinkPendingIndicator /></Link>)}
+      {[["projects", "Проекты"], ["people", "Участники"]].map(([value, label]) => <Link key={value} href={queryLink(value, query)} prefetch={true} aria-current={view === value ? "page" : undefined} className={`workspace-tab relative -mb-px border-b-2 px-3 py-3 text-sm ${view === value ? "border-border-strong text-foreground" : "border-transparent text-muted hover:text-foreground"}`}>{label}<LinkPendingIndicator /></Link>)}
     </div>
   </>;
 }

@@ -102,7 +102,7 @@ export function Navigation({ fullName, avatarUrl, activePath = "" }: NavigationP
       <header className="workspace-topbar sticky top-0 z-40 flex h-14 items-center justify-between border-b border-border bg-background/90 px-3 backdrop-blur-lg sm:px-5 lg:px-6">
         <div className="flex items-center gap-3">
           <Link href="/" prefetch={true} className="inline-flex items-center gap-2 rounded-lg font-display text-sm font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-            <span className="grid size-8 place-items-center rounded-lg bg-accent text-accent-foreground"><Zap size={16} fill="currentColor" /></span>
+            <span className="grid size-8 place-items-center rounded-lg bg-[#d4ff3a] text-[#09090b]"><Zap size={16} fill="currentColor" /></span>
             <span>SkillSync<span className="text-accent">.</span></span>
           </Link>
           <button type="button" onClick={toggleSidebar} aria-label={isCollapsed ? "Развернуть боковое меню" : "Свернуть боковое меню"} aria-expanded={!isCollapsed} aria-controls="desktop-navigation" data-tooltip={isCollapsed ? "Развернуть меню" : "Свернуть меню"} className="sidebar-toggle-button button-control relative hidden size-9 min-h-9 items-center justify-center rounded-lg border border-border bg-surface-raised text-muted hover:border-border-strong hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:inline-flex">{isCollapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}</button>
@@ -131,7 +131,7 @@ export function Navigation({ fullName, avatarUrl, activePath = "" }: NavigationP
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "sidebar-link relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium",
-                  active ? "sidebar-link-active bg-surface-raised text-accent" : "text-muted hover:bg-surface-raised hover:text-foreground"
+                  active ? "sidebar-link-active bg-surface-raised text-foreground" : "text-muted hover:bg-surface-raised hover:text-foreground"
                 )}
                 aria-label={label}
                 data-tooltip={label}
@@ -173,7 +173,7 @@ export function Navigation({ fullName, avatarUrl, activePath = "" }: NavigationP
               href={href}
               prefetch={true}
               aria-current={active ? "page" : undefined}
-              className={cn("mobile-nav-link relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-center text-xs font-medium", active ? "text-accent" : "text-muted hover:bg-surface-raised hover:text-foreground")}
+              className={cn("mobile-nav-link relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-center text-xs font-medium", active ? "bg-surface-raised text-foreground" : "text-muted hover:bg-surface-raised hover:text-foreground")}
             >
               <Icon className="sidebar-icon" size={18} strokeWidth={1.8} />
               <span className="max-w-full truncate">{label}</span>

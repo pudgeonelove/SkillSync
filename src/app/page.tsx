@@ -54,14 +54,14 @@ export default async function HomePage() {
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-stretch">
             <div className="home-hero-panel relative flex flex-col justify-center overflow-hidden rounded-[24px] border border-border bg-surface/80 p-6 sm:min-h-[330px] sm:p-8 lg:p-10">
               <div aria-hidden="true" className="home-hero-orbit pointer-events-none absolute -right-16 -top-28 size-72 rounded-full" />
-              <p className="relative mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-3 py-1.5 font-mono text-xs text-accent"><span className="size-1.5 rounded-full bg-accent" />Проекты по ролям и навыкам</p>
-              <h1 className="relative max-w-3xl font-display text-3xl font-semibold leading-[1.2] tracking-[-0.045em] sm:text-4xl xl:text-[2.75rem]">Привет, {firstName}.<br /><span className="text-accent">Пора найти свою команду.</span></h1>
+              <p className="relative mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-surface-sunken px-3 py-1.5 font-mono text-xs text-muted">Проекты и участники</p>
+              <h1 className="relative max-w-3xl font-display text-3xl font-semibold leading-[1.2] tracking-[-0.045em] sm:text-4xl xl:text-[2.75rem]">Привет, {firstName}.</h1>
               <p className="relative mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-                Открытые роли и навыки — в одном месте. Выбирай проект под свой опыт или публикуй задачу и собирай команду.
+                Ищи проект по роли и навыкам или опубликуй задачу.
               </p>
               <div className="relative mt-7 flex flex-wrap gap-3">
                 <Link href="/projects" prefetch={true} className="pearl-action action-link inline-flex min-h-12 items-center gap-2 rounded-xl px-5 text-sm font-semibold">Открыть проекты <ArrowRight size={17} /></Link>
-                <Link href="/projects/new" prefetch={true} className="action-link inline-flex min-h-12 items-center gap-2 rounded-xl border border-border-strong bg-surface-raised px-5 text-sm font-semibold text-foreground hover:border-accent/50 hover:bg-surface">Опубликовать проект</Link>
+                <Link href="/projects/new" prefetch={true} className="action-link inline-flex min-h-12 items-center gap-2 rounded-xl border border-border-strong bg-surface-raised px-5 text-sm font-semibold text-foreground hover:bg-surface">Опубликовать проект</Link>
                 <CopyProfileLink />
               </div>
             </div>
@@ -121,19 +121,6 @@ export default async function HomePage() {
             </Card>
           </div>
 
-          <section aria-label="Принципы SkillSync" className="home-definitions mt-8 grid overflow-hidden rounded-2xl border border-border bg-surface/70 sm:grid-cols-2">
-            <article className="border-b border-border p-5 sm:border-b-0 sm:border-r sm:p-6">
-              <p className="font-mono text-xs text-muted">01 / ПРОЕКТ</p>
-              <h2 className="mt-3 font-display text-lg font-medium tracking-tight">Роли задают задачу</h2>
-              <p className="mt-2 max-w-md text-sm leading-6 text-muted">Видно, кого ищет команда, какие навыки нужны и сколько мест открыто.</p>
-            </article>
-            <article className="p-5 sm:p-6">
-              <p className="font-mono text-xs text-muted">02 / УЧАСТНИК</p>
-              <h2 className="mt-3 font-display text-lg font-medium tracking-tight">Навыки показывают вклад</h2>
-              <p className="mt-2 max-w-md text-sm leading-6 text-muted">Профиль помогает выбрать проект по своей роли, опыту и интересам.</p>
-            </article>
-          </section>
-
           <section className="mt-10" aria-labelledby="start-heading">
             <h2 id="start-heading" className="mb-4 font-display text-lg font-medium">С чего начать</h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -141,7 +128,7 @@ export default async function HomePage() {
                 const Icon = action.icon;
                 const cardContent = (
                   <>
-                    <span className={`home-action-card-icon mb-5 grid size-11 place-items-center rounded-xl border ${index === 0 ? "home-action-card-icon-lime" : "home-action-card-icon-violet"}`}><Icon size={19} /></span>
+                    <span className={`home-action-card-icon mb-5 grid size-11 place-items-center rounded-xl border ${index === 0 ? "border-border-strong bg-surface-raised text-foreground" : "home-action-card-icon-violet"}`}><Icon size={19} /></span>
                     <h3 className="font-semibold">{action.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-muted">{action.description}</p>
                     <span className="interactive-cta mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-muted">{action.cta}<span aria-hidden="true" className="editorial-arrow font-mono text-base">↗</span></span>
